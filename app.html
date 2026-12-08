@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- One app's page, built from its entry in apps.js. Live it's /<slug> (see vercel.json); as a local file, app.html?app=<slug>. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGS Labs</title>
+<meta name="theme-color" content="#F3EFE7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CGS Labs">
+<meta property="og:title" content="CGS Labs">
+<meta property="og:description" content="Small apps that each do one job properly.">
+<meta property="og:image" content="https://cgslabs.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* the app's colour behind the intro; its height follows the intro (set in JS) */
+  .band { position: absolute; left: 10px; right: 10px; top: 76px; border-radius: 30px; background: var(--tint); }
+  body > .wrap { position: relative; }
+  /* text and phone kept close together in one centred column, not pushed to opposite edges */
+  .inner { max-width: 1000px; margin: 0 auto; }
+  /* the phone is never taller than the window, so it can be seen whole while it sticks */
+  .page { --rail: clamp(220px, 30vw, 320px); --pw: min(var(--rail), calc((100vh - 64px) * 1080 / 2392)); display: grid; grid-template-columns: minmax(0, 1fr) var(--rail); gap: 0 clamp(40px, 7vw, 104px); }
+  /* room under the last feature, so the phone holds its screen a while before it scrolls away */
+  .page > div:first-child { padding-bottom: max(48px, calc(var(--pw) * 1.11 - 20vh)); }
+
+  .intro { padding: clamp(36px, 5vw, 60px) 0 48px; color: #F7F4ED; }
+  .intro :focus-visible { outline-color: #F7F4ED; }
+  .intro h1 { margin: 22px 0 14px; font: 500 clamp(56px, 9vw, 112px)/.95 var(--display); letter-spacing: -.035em; }
+  .intro p { margin: 0 0 30px; max-width: 26em; font-size: 20px; line-height: 1.5; color: rgba(247, 244, 237, .8); }
+  .intro .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .intro .acts a.link { font-weight: 500; font-size: 15.5px; }
+  .facts { margin: 32px 0 24px; max-width: 30em; font-size: 18px; color: var(--ink-soft); }
+
+  /* one feature per screen-height; the phone on the right switches to its screen */
+  .feature { display: flex; flex-direction: column; justify-content: center; min-height: min(46vh, 420px); max-width: 30em; }
+  .feature h2 { margin: 0 0 12px; font: 500 clamp(30px, 3.6vw, 42px)/1.08 var(--display); letter-spacing: -.022em; text-wrap: balance; }
+  .feature p { margin: 0; font-size: 18px; color: var(--ink-soft); }
+  .feature .phone { display: none; }
+
+  .rail .phone { position: sticky; top: calc(50vh - var(--pw) * 2392 / 1080 / 2); width: var(--pw); margin-top: 48px; }
+  .rail .screen > img.shot { opacity: 0; transition: opacity .35s ease; }
+  .rail .screen > img.shot.on { opacity: 1; }
+
+  .after { max-width: 40em; }
+  .after h2 { margin: 56px 0 14px; font: 500 32px/1.1 var(--display); letter-spacing: -.02em; }
+  .after p, .after li { color: var(--ink-soft); }
+  .after p { margin: 0 0 14px; }
+  .after ul { margin: 0 0 16px; padding-left: 1.1em; }
+  .after li { margin-bottom: 8px; padding-left: .3em; }
+  .after li::marker { color: var(--ring); }
+
+  .others { margin-top: 72px; }
+  .others h2 { margin: 0 0 20px; font: 500 22px/1.2 var(--display); }
+  .others a { display: flex; align-items: center; gap: 16px; padding: 14px 0; text-decoration: none; }
+  .others b { font: 500 20px/1.2 var(--display); }
+  .others span { color: var(--ink-soft); }
+
+  @media (max-width: 700px) {
+    .page { grid-template-columns: 1fr; }
+    .page > div:first-child { padding-bottom: 0; }
+    .rail { display: none; }
+    /* flow-root keeps the phone's negative margin inside, so the band ends partway down the phone;
+       the side padding keeps the text clear of the band's edge on narrow screens */
+    .intro { display: flow-root; padding-bottom: 0; padding-inline: max(0px, calc(32px - var(--pad))); }
+    .intro .phone-m { width: 200px; margin: 40px 0 -150px auto; }
+    .band { bottom: auto; }
+    .facts { margin-top: 190px; }
+    .feature { min-height: 0; margin-top: 56px; }
+    .feature .phone { display: block; width: 180px; margin-top: 24px; }
+    .feature .phone .screen > img { position: static; }
+    .after > h2:first-child { margin-top: 72px; }
+  }
+  @media (min-width: 701px) { .intro .phone-m { display: none; } }
+</style>
+<body>
+<div class="band"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><svg class="mark"></svg>CGS Labs</a>
+    <nav>
+      <a href="index.html#apps">Apps</a>
+      <a href="https://chandan-gs.vercel.app">Chandan</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="foot"></div>
+
+<script src="apps.js"></script>
+<script src="ui.js"></script>
+<script>
+  const slug = new URLSearchParams(location.search).get('app') || location.pathname.split('/').pop();
+  const app = APPS.find((a) => a.slug === slug);
+  if (!app) location.replace('index.html');
+  else build(app);
+
+  function build(app) {
+    document.title = `${app.name} by CGS Labs`;
+    document.body.style.setProperty('--tint', app.tint);
+    const shots = app.features.map((f) => f.shot);
+    const others = APPS.filter((a) => a !== app);
+
+    document.getElementById('main').innerHTML = `<div class="inner">
+      <div class="page">
+        <div>
+          <section class="intro" data-shot="-1">
+            ${icon(app, 88)}
+            <h1>${esc(app.name)}</h1>
+            <p>${esc(app.intro)}</p>
+            <div class="acts">${playBtn(app, 'btn-light')}${app.website ? `<a class="link" href="${app.website}">${esc(app.name)}’s own website</a>` : ''}</div>
+            <div class="phone-m">${phone(app)}</div>
+          </section>
+          <p class="facts">${esc(app.facts)}</p>
+          ${app.features.map((f, i) => `
+            <section class="feature" data-shot="${i}">
+              <h2>${esc(f.title)}</h2>
+              <p>${esc(f.text)}</p>
+              <div class="phone"><div class="screen"><img src="apps/${app.slug}/${f.shot}.jpg" alt="" loading="lazy"></div></div>
+            </section>`).join('')}
+        </div>
+        <aside class="rail">${phone(app, shots)}</aside>
+      </div>
+      <div class="after">
+        <h2>Privacy</h2>
+        <ul>${app.privacy.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+        <p><a class="link" href="${app.privacyUrl}">Read ${esc(app.name)}’s full privacy policy</a></p>
+        <h2>Help</h2>
+        <p>Something not working? Email <a class="link" href="mailto:${CONTACT}?subject=${encodeURIComponent(app.name)}">${CONTACT}</a> with what happened and which phone you’re on. A screenshot helps.</p>
+        <p>${esc(app.deletion)}</p>
+      </div>
+      ${others.length ? `<section class="others"><h2>More from CGS Labs</h2>${others.map((o) =>
+        `<a href="${pageUrl(o)}">${icon(o, 52)}<div><b>${esc(o.name)}</b><br><span>${esc(o.line)}</span></div></a>`).join('')}</section>` : ''}</div>`;
+    startVideos();
+    document.getElementById('foot').outerHTML = footer();
+
+    // the band ends a little below the intro text
+    const intro = document.querySelector('.intro'), band = document.querySelector('.band');
+    new ResizeObserver(() => { band.style.height = intro.getBoundingClientRect().bottom + scrollY - 76 + 'px'; }).observe(intro);
+
+    // switch the rail phone to whichever section is in the middle of the screen
+    const imgs = [...document.querySelectorAll('.rail .screen > img.shot')];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) {
+        const i = +e.target.dataset.shot;
+        imgs.forEach((img, j) => img.classList.toggle('on', j === i));
+      }
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    document.querySelectorAll('[data-shot]').forEach((el) => io.observe(el));
+  }
+</script>
+<script src="mark.js"></script>
+</body>
+</html>
